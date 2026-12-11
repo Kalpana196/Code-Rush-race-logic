@@ -4,77 +4,197 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Code Rush - Race Your Logic</title>
+    <title>Code Rush: Race Your Logic</title>
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/script.js" defer></script>
 </head>
 <body>
 
-    <header class="navbar">
-        <div class="logo">
-            <span>CODE</span> RUSH
-        </div>
+    <header>
+        <nav class="navbar">
+            <div class="logo">CODE<span>RUSH</span></div>
 
-        <nav>
-            <a href="index.html" class="active">Home</a>
-            <a href="#">About</a>
-            <a href="#">How To Play</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#topics">Topics</a></li>
+                <li><a href="leaderboard.html">Leaderboard</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <a href="login.html" class="login-btn">Login</a>
+                <a href="register.html" class="signup-btn">Sign Up</a>
+            </div>
         </nav>
-
-        <a href="car-selection.html" class="nav-btn">PLAY NOW</a>
     </header>
 
-    <main class="hero">
-        <div class="hero-content">
-            <p class="tagline">THINK FAST. CODE SMART. RACE HARD.</p>
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <p class="tagline">CODE RUSH</p>
 
-            <h1>
-                CODE <span>RUSH</span>
-            </h1>
+                <h1>
+                    RACE YOUR
+                    <span>LOGIC</span>
+                </h1>
 
-            <h2>RACE YOUR LOGIC</h2>
+                <p class="hero-description">
+                    Test your programming knowledge, solve coding
+                    challenges, earn stars and compete with players
+                    on the global leaderboard.
+                </p>
 
-            <p class="description">
-                Challenge your programming skills, solve DSA problems
-                and race your way to victory.
-            </p>
+                <div class="hero-buttons">
+                    <a href="register.html" class="start-btn">
+                        Start Playing <span>→</span>
+                    </a>
 
-            <a href="car-selection.html" class="start-btn">
-                START RACE <span>➜</span>
-            </a>
-
-            <div class="hero-stats">
-                <div>
-                    <h3>05</h3>
-                    <p>DSA LEVELS</p>
+                    <a href="#about" class="explore-btn">
+                        Explore Game
+                    </a>
                 </div>
-                <div>
-                    <h3>03</h3>
-                    <p>CHALLENGE MODES</p>
-                </div>
-                <div>
-                    <h3>∞</h3>
-                    <p>FUN & LEARNING</p>
+
+                <div class="hero-stats">
+                    <div>
+                        <h2>05</h2>
+                        <p>Topics</p>
+                    </div>
+
+                    <div>
+                        <h2>25</h2>
+                        <p>Levels</p>
+                    </div>
+
+                    <div>
+                        <h2>∞</h2>
+                        <p>Challenges</p>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div class="hero-visual">
-            <div class="glow-circle"></div>
-            <div class="speed-lines"></div>
-            <div class="car">
-                <img src="image/car.png" alt="Racing Car">
+            <div class="hero-visual">
+                <div class="glow-circle"></div>
+
+                <div class="code-card">
+                    <div class="card-top">
+                        <div class="dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <p>logic.cpp</p>
+                    </div>
+
+                    <div class="code-content">
+                        <p><span>01</span> #include &lt;iostream&gt;</p>
+                        <p><span>02</span> using namespace std;</p>
+                        <p><span>03</span></p>
+                        <p><span>04</span> int main() {</p>
+                        <p><span>05</span> &nbsp; cout &lt;&lt; "Hello";</p>
+                        <p><span>06</span> &nbsp; return 0;</p>
+                        <p><span>07</span> }</p>
+                    </div>
+
+                    <div class="code-footer">
+                        <span>● READY TO PLAY</span>
+                        <span>CODE RUSH</span>
+                    </div>
+                </div>
             </div>
-            <div class="road">
-                <div class="road-line"></div>
+        </section>
+
+        <section class="about" id="about">
+            <div class="section-heading">
+                <p>ABOUT THE GAME</p>
+                <h2>MORE THAN JUST A QUIZ</h2>
+                <span>
+                    Improve your logical thinking through interactive
+                    programming challenges.
+                </span>
             </div>
-        </div>
+
+            <div class="feature-container">
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Test Your Skills</h3>
+                    <p>Challenge yourself with different types of coding questions.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⭐</div>
+                    <h3>Earn Stars</h3>
+                    <p>Get stars for correct answers and use them to unlock hints.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Beat The Clock</h3>
+                    <p>Answer faster to earn more power and improve your score.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="topics" id="topics">
+            <div class="section-heading">
+                <p>CHOOSE YOUR CHALLENGE</p>
+                <h2>EXPLORE TOPICS</h2>
+                <span>Select your favourite data structure topic and start playing.</span>
+            </div>
+
+            <div class="topic-container">
+                <div class="topic-card">
+                    <span>01</span>
+                    <div class="topic-icon">▤</div>
+                    <h3>Array</h3>
+                    <p>Test your knowledge of arrays.</p>
+                </div>
+
+                <div class="topic-card">
+                    <span>02</span>
+                    <div class="topic-icon">▥</div>
+                    <h3>Stack</h3>
+                    <p>Challenge yourself with stack operations.</p>
+                </div>
+
+                <div class="topic-card">
+                    <span>03</span>
+                    <div class="topic-icon">⇄</div>
+                    <h3>Queue</h3>
+                    <p>Explore queue concepts and operations.</p>
+                </div>
+
+                <div class="topic-card">
+                    <span>04</span>
+                    <div class="topic-icon">⌘</div>
+                    <h3>Linked List</h3>
+                    <p>Understand linked list logic.</p>
+                </div>
+
+                <div class="topic-card">
+                    <span>05</span>
+                    <div class="topic-icon">⑂</div>
+                    <h3>Tree</h3>
+                    <p>Master tree-based challenges.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="leaderboard-banner">
+            <div>
+                <p>COMPETE WITH THE BEST</p>
+                <h2>CAN YOU REACH THE TOP?</h2>
+                <span>Play quizzes, earn points and make your place on the leaderboard.</span>
+            </div>
+
+            <a href="leaderboard.html">View Leaderboard →</a>
+        </section>
     </main>
 
     <footer>
-        <p>© 2026 CODE RUSH | RACE YOUR LOGIC</p>
-        <p>BUILT FOR LOGIC LOVERS</p>
+        <div class="footer-logo">CODE<span>RUSH</span></div>
+        <p>Race Your Logic. Challenge Your Mind.</p>
+        <p class="copyright">© 2026 Code Rush. All Rights Reserved.</p>
     </footer>
 
+    <script src="js/script.js"></script>
 </body>
 </html>

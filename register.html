@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Code Rush</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body">
+
+    <a href="index.html" class="back-home">← Back to Home</a>
+
+    <div class="auth-container">
+
+        <div class="auth-left">
+
+            <div class="auth-logo">CODE<span>RUSH</span></div>
+
+            <div class="auth-message">
+                <p class="tagline">JOIN THE CHALLENGE</p>
+
+                <h1>
+                    START YOUR<br>
+                    <span>CODING JOURNEY</span>
+                </h1>
+
+                <p>
+                    Create your player account, solve coding challenges,
+                    earn stars and compete with other players.
+                </p>
+            </div>
+
+            <div class="auth-decoration">
+                <span>01</span>
+                <span>LEARN</span>
+                <span>02</span>
+                <span>PLAY</span>
+                <span>03</span>
+                <span>WIN</span>
+            </div>
+
+        </div>
+
+        <div class="auth-right">
+
+            <div class="register-card">
+
+                <div class="login-heading">
+                    <h2>Create Account</h2>
+                    <p>Register to start your Code Rush journey.</p>
+                </div>
+
+                <form id="registerForm" action="php/register.php" method="POST">
+
+                    <div class="form-group">
+                        <label for="regUsername">Player Name</label>
+                        <input
+                            type="text"
+                            id="regUsername"
+                            name="username"
+                            placeholder="Choose your player name"
+                            autocomplete="username"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regPassword">Create Password</label>
+
+                        <div class="password-box">
+                            <input
+                                type="password"
+                                id="regPassword"
+                                name="password"
+                                placeholder="Create your password"
+                                autocomplete="new-password"
+                                required>
+
+                            <button type="button" id="toggleRegPassword">
+                                Show
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+
+                        <div class="password-box">
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                name="confirmPassword"
+                                placeholder="Confirm your password"
+                                autocomplete="new-password"
+                                required>
+
+                            <button type="button" id="toggleConfirmPassword">
+                                Show
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="terms-box">
+                        <input
+                            type="checkbox"
+                            id="terms"
+                            name="terms"
+                            value="accepted"
+                            required>
+
+                        <label for="terms">
+                            I agree to the Terms and Conditions.
+                        </label>
+                    </div>
+
+                    <button type="submit" class="auth-submit">
+                        CREATE ACCOUNT →
+                    </button>
+
+                    <p id="registerMessage"></p>
+
+                </form>
+
+                <div class="auth-switch">
+                    Already have an account?
+                    <a href="login.html">Login Here</a>
+                </div>
+
+                <div class="auth-divider">
+                    CODE RUSH
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

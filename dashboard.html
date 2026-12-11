@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Code Rush</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body">
+
+    <header class="dashboard-navbar">
+
+        <div class="auth-logo">CODE<span>RUSH</span></div>
+
+        <nav>
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="profile.html">My Profile</a>
+        </nav>
+
+        <a href="login.html" class="dashboard-logout">Logout ↗</a>
+
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="dashboard-welcome">
+
+            <div>
+                <p class="dashboard-tag">PLAYER DASHBOARD</p>
+
+                <h1>WELCOME BACK, <span>PLAYER!</span></h1>
+
+                <p>Ready to test your logic and beat your own records?</p>
+            </div>
+
+            <div class="welcome-icon">🎮</div>
+
+        </section>
+
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div>
+                    <p>Total Stars</p>
+                    <h2 id="totalStars">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⚡</div>
+                <div>
+                    <p>Total Power</p>
+                    <h2 id="totalPower">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🏆</div>
+                <div>
+                    <p>Completed Levels</p>
+                    <h2 id="completedLevels">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div>
+                    <p>Topics</p>
+                    <h2>5</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="dashboard-tag">START PLAYING</p>
+                    <h2>Choose Your Topic</h2>
+                </div>
+
+                <p>5 Topics Available</p>
+            </div>
+
+            <div class="dashboard-topics">
+
+                <a href="topics.html" class="dashboard-topic">
+                    <div class="topic-icon">📊</div>
+                    <h3>Array</h3>
+                    <p>Learn array operations and logic.</p>
+                    <span>Explore Topic →</span>
+                </a>
+
+                <a href="topics.html" class="dashboard-topic">
+                    <div class="topic-icon">📚</div>
+                    <h3>Stack</h3>
+                    <p>Test your LIFO data structure knowledge.</p>
+                    <span>Explore Topic →</span>
+                </a>
+
+                <a href="topics.html" class="dashboard-topic">
+                    <div class="topic-icon">🚶</div>
+                    <h3>Queue</h3>
+                    <p>Challenge your FIFO concepts.</p>
+                    <span>Explore Topic →</span>
+                </a>
+
+                <a href="topics.html" class="dashboard-topic">
+                    <div class="topic-icon">🔗</div>
+                    <h3>Linked List</h3>
+                    <p>Practice nodes and connections.</p>
+                    <span>Explore Topic →</span>
+                </a>
+
+                <a href="topics.html" class="dashboard-topic">
+                    <div class="topic-icon">🌳</div>
+                    <h3>Tree</h3>
+                    <p>Explore tree structures and traversal.</p>
+                    <span>Explore Topic →</span>
+                </a>
+
+            </div>
+
+        </section>
+
+        <section class="dashboard-bottom">
+
+            <div class="dashboard-banner">
+                <div>
+                    <p class="dashboard-tag">YOUR NEXT CHALLENGE</p>
+                    <h2>Ready to Race Your Logic?</h2>
+                    <p>Select a topic and start solving questions.</p>
+                    <a href="topics.html" class="dashboard-play-btn">
+                        PLAY NOW →
+                    </a>
+                </div>
+                <div class="banner-icon">💻</div>
+            </div>
+
+            <div class="leaderboard-shortcut">
+                <div class="shortcut-icon">🏆</div>
+                <h3>Leaderboard</h3>
+                <p>Check player rankings and challenge their records.</p>
+                <a href="leaderboard.html">View Leaderboard →</a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="dashboard-footer">
+        © 2026 Code Rush: Race Your Logic. All Rights Reserved.
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

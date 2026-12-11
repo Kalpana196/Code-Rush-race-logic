@@ -1,124 +1,135 @@
 
-/* ==================== CAR SELECTION PAGE ==================== */
+document.addEventListener("DOMContentLoaded", function() {
 
-if (document.body.classList.contains("car-selection-page")) {
-    const carButtons = document.querySelectorAll(".select-car-btn");
-    const continueBtn = document.getElementById("continue-car-btn");
-    const selectedText = document.getElementById("selected-car-text");
+    console.log("Code Rush Loaded Successfully!");
 
-    let selectedCar = "";
+});
 
-    carButtons.forEach(button => {
-        button.addEventListener("click", () => {
-            carButtons.forEach(btn => {
-                btn.closest(".car-card").classList.remove("selected");
-            });
 
-            button.closest(".car-card").classList.add("selected");
 
-            selectedCar = button.dataset.car;
-            selectedText.textContent = "Selected Car: " + selectedCar;
-            continueBtn.disabled = false;
-        });
-    });
+const loginForm = document.getElementById("loginForm");
 
-    continueBtn.addEventListener("click", () => {
-        if (selectedCar !== "") {
-            localStorage.setItem("selectedCar", selectedCar);
-            window.location.href = "track-selection.html";
+if (loginForm) {
+    loginForm.addEventListener("submit", function(event) {
+
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value;
+
+        const message = document.getElementById("loginMessage");
+
+        if (username === "" || password.trim() === "") {
+            event.preventDefault();
+
+            message.style.color = "#ff6b6b";
+            message.textContent = "Please fill all fields.";
+
+            return;
         }
+
+        // Allow valid form submission to PHP
+
     });
 }
 
 
-/* ==================== TRACK SELECTION PAGE ==================== */
+// REGISTRATION PAGE - SHOW/HIDE PASSWORD
 
-if (document.body.classList.contains("track-selection-page")) {
-    const trackButtons = document.querySelectorAll(".select-track-btn");
-    const continueBtn = document.getElementById("continue-track-btn");
-    const selectedText = document.getElementById("selected-track-text");
+const toggleRegPassword = document.getElementById("toggleRegPassword");
 
-    let selectedTrack = "";
+if (toggleRegPassword) {
+    toggleRegPassword.addEventListener("click", function() {
 
-    trackButtons.forEach(button => {
-        button.addEventListener("click", () => {
-            trackButtons.forEach(btn => {
-                btn.closest(".track-card").classList.remove("selected");
-            });
+        const password = document.getElementById("regPassword");
 
-            button.closest(".track-card").classList.add("selected");
-
-            selectedTrack = button.dataset.track;
-            selectedText.textContent = "Selected Track: " + selectedTrack;
-            continueBtn.disabled = false;
-        });
-    });
-
-    continueBtn.addEventListener("click", () => {
-        if (selectedTrack !== "") {
-            localStorage.setItem("selectedTrack", selectedTrack);
-            window.location.href = "challenge-selection.html";
+        if (password.type === "password") {
+            password.type = "text";
+            toggleRegPassword.textContent = "Hide";
+        } else {
+            password.type = "password";
+            toggleRegPassword.textContent = "Show";
         }
+
     });
 }
 
 
-/* ==================== CHALLENGE SELECTION PAGE ==================== */
+const toggleConfirmPassword = document.getElementById("toggleConfirmPassword");
 
-if (document.body.classList.contains("challenge-selection-page")) {
-    const challengeButtons = document.querySelectorAll(".select-challenge-btn");
-    const startButton = document.getElementById("start-challenge-btn");
-    const selectedText = document.getElementById("selected-challenge-text");
+if (toggleConfirmPassword) {
+    toggleConfirmPassword.addEventListener("click", function() {
 
-    let selectedMode = "";
+        const password = document.getElementById("confirmPassword");
 
-    challengeButtons.forEach(button => {
-        button.addEventListener("click", () => {
-            challengeButtons.forEach(btn => {
-                btn.closest(".challenge-card").classList.remove("selected");
-            });
-
-            button.closest(".challenge-card").classList.add("selected");
-
-            selectedMode = button.dataset.mode;
-            selectedText.textContent = "Selected Mode: " + selectedMode;
-            startButton.disabled = false;
-        });
-    });
-
-    startButton.addEventListener("click", () => {
-        if (selectedMode !== "") {
-            localStorage.setItem("selectedMode", selectedMode);
-            window.location.href = "game.html";
+        if (password.type === "password") {
+            password.type = "text";
+            toggleConfirmPassword.textContent = "Hide";
+        } else {
+            password.type = "password";
+            toggleConfirmPassword.textContent = "Show";
         }
+
     });
 }
 
 
-/* ==================== GAME PAGE SELECTION ==================== */
+// REGISTRATION FORM
 
-if (document.body.classList.contains("game-page")) {
-    const selectedCar = localStorage.getItem("selectedCar");
-    const selectedTrack = localStorage.getItem("selectedTrack");
+const registerForm = document.getElementById("registerForm");
 
-    const gameCar = document.getElementById("game-car");
-    const trackName = document.getElementById("current-track-name");
+if (registerForm) {
+    registerForm.addEventListener("submit", function(event) {
 
-    const backgrounds = {
-        "Neon City": "image/city.jpg",
-        "Forest": "image/forest.jpg",
-        "Desert": "image/desert.jpg",
-        "Snow Mountain": "image/ice.jpg"
-    };
+        const username = document.getElementById("regUsername").value.trim();
+        const password = document.getElementById("regPassword").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+        const terms = document.getElementById("terms").checked;
+        const message = document.getElementById("registerMessage");
 
-    if (selectedCar && gameCar) {
-        gameCar.src = "image/car.png";
+        if (username === "" || password.trim() === "" || confirmPassword.trim() === "") {
+            event.preventDefault();
+            message.style.color = "#ff6b6b";
+            message.textContent = "Please fill all fields.";
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            event.preventDefault();
+            message.style.color = "#ff6b6b";
+            message.textContent = "Passwords do not match.";
+            return;
+        }
+
+        if (!terms) {
+            event.preventDefault();
+            message.style.color = "#ff6b6b";
+            message.textContent = "Please accept Terms and Conditions.";
+            return;
+        }
+
+        // Valid form will submit to PHP.
+
+    });
+}
+
+
+// DASHBOARD PAGE
+
+const dashboardWelcome = document.querySelector(".dashboard-welcome h1");
+
+if (dashboardWelcome) {
+
+    const playerName = localStorage.getItem("playerName");
+
+    if (playerName) {
+
+        const nameSpan = dashboardWelcome.querySelector("span");
+
+        if (nameSpan) {
+            nameSpan.textContent = playerName.toUpperCase();
+        } else {
+            dashboardWelcome.textContent = "WELCOME BACK, " + playerName.toUpperCase() + "!";
+        }
+
     }
 
-    if (selectedTrack && backgrounds[selectedTrack]) {
-document.body.style.backgroundImage = `linear-gradient(rgba(8,13,27,0.20), rgba(8,13,27,0.35)), url("${backgrounds[selectedTrack]}")`;    }
-
-    if (trackName && selectedTrack) {
-        trackName.textContent = selectedTrack.toUpperCase();
-    }
 }

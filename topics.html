@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Topic - Code Rush</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .topics-page {
+            min-height: 100vh;
+            padding: 40px 7%;
+            background: #080b18;
+            color: white;
+        }
+
+        .topics-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+        }
+
+        .topics-header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .topics-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .topics-heading p {
+            color: #00e5ff;
+            letter-spacing: 2px;
+        }
+
+        .topics-heading h1 {
+            font-size: 38px;
+            margin: 12px 0;
+        }
+
+        .topics-heading span {
+            color: #00e5ff;
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .topic-card {
+            background: #121a30;
+            border: 1px solid #263653;
+            border-radius: 16px;
+            padding: 30px 22px;
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-8px);
+            border-color: #00e5ff;
+            box-shadow: 0 0 20px #00e5ff33;
+        }
+
+        .topic-card .topic-icon {
+            font-size: 42px;
+            margin-bottom: 18px;
+        }
+
+        .topic-card h2 {
+            margin-bottom: 12px;
+        }
+
+        .topic-card p {
+            color: #aab5ca;
+            line-height: 1.6;
+            min-height: 50px;
+        }
+
+        .topic-card span {
+            display: inline-block;
+            margin-top: 20px;
+            color: #00e5ff;
+            font-weight: bold;
+        }
+
+        .topics-footer {
+            text-align: center;
+            margin-top: 55px;
+            color: #8290a8;
+        }
+
+        @media (max-width: 600px) {
+            .topics-header {
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+
+            .topics-heading h1 {
+                font-size: 28px;
+            }
+        }
+
+
+        .topics-header .auth-logo {
+    position: static !important;
+    flex-shrink: 0;
+}
+
+.topics-header > a {
+    position: static !important;
+    margin-left: auto;
+}
+
+.topic-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.topic-card span {
+    position: static !important;
+    margin-top: 20px;
+}
+    </style>
+</head>
+
+<body>
+
+    <main class="topics-page">
+
+        <header class="topics-header">
+            <div class="auth-logo">CODE<span>RUSH</span></div>
+            <a href="dashboard.php">← Back to Dashboard</a>
+        </header>
+
+        <section class="topics-heading">
+            <p>SELECT YOUR CHALLENGE</p>
+            <h1>Choose Your <span>Topic</span></h1>
+            <p>Improve your Data Structures knowledge one level at a time.</p>
+        </section>
+
+        <section class="topics-grid">
+
+            <a href="levels.html?topic=Array" class="topic-card">
+                <div class="topic-icon">📊</div>
+                <h2>Array</h2>
+                <p>Practice array operations, searching, indexing and logic.</p>
+                <span>Explore Topic →</span>
+            </a>
+
+            <a href="levels.html?topic=Stack" class="topic-card">
+                <div class="topic-icon">📚</div>
+                <h2>Stack</h2>
+                <p>Test your knowledge of LIFO, push, pop and stack operations.</p>
+                <span>Explore Topic →</span>
+            </a>
+
+            <a href="levels.html?topic=Queue" class="topic-card">
+                <div class="topic-icon">🚶</div>
+                <h2>Queue</h2>
+                <p>Challenge yourself with FIFO and queue operations.</p>
+                <span>Explore Topic →</span>
+            </a>
+
+            <a href="levels.html?topic=Linked%20List" class="topic-card">
+                <div class="topic-icon">🔗</div>
+                <h2>Linked List</h2>
+                <p>Learn nodes, pointers, insertion and deletion concepts.</p>
+                <span>Explore Topic →</span>
+            </a>
+
+            <a href="levels.html?topic=Tree" class="topic-card">
+                <div class="topic-icon">🌳</div>
+                <h2>Tree</h2>
+                <p>Explore binary trees, traversal and tree-based questions.</p>
+                <span>Explore Topic →</span>
+            </a>
+
+        </section>
+
+        <footer class="topics-footer">
+            © 2026 Code Rush: Race Your Logic. All Rights Reserved.
+        </footer>
+
+    </main>
+
+</body>
+</html>
