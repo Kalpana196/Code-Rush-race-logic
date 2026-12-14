@@ -5,8 +5,368 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Code Rush</title>
-    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body.auth-body {
+            min-height: 100vh;
+            background: #080b18 !important;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* LOGIN PAGE */
+
+        .back-home {
+            position: absolute;
+            top: 25px;
+            left: 35px;
+            color: #aeb3c9;
+            font-size: 13px;
+            z-index: 10;
+            transition: 0.3s;
+        }
+
+        .back-home:hover {
+            color: #b56aff;
+        }
+
+        .auth-container {
+            min-height: 100vh;
+            display: grid !important;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        /* LEFT SECTION */
+
+        .auth-left {
+            background: linear-gradient(145deg, #11162e, #191039) !important;
+            padding: 85px 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-left::before {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: #9333ea;
+            filter: blur(150px);
+            opacity: 0.2;
+            bottom: -100px;
+            right: -100px;
+        }
+
+        .auth-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            position: absolute;
+            top: 40px;
+        }
+
+        .auth-logo span {
+            color: #a855f7;
+        }
+
+        .auth-message {
+            position: relative;
+            z-index: 1;
+        }
+
+        .auth-message .tagline {
+            color: #b56aff;
+            font-size: 13px;
+            letter-spacing: 4px;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .auth-message h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(30px, 4vw, 48px);
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .auth-message h1 span {
+            color: #b56aff;
+        }
+
+        .auth-message > p:last-child {
+            color: #a4a9c0;
+            font-size: 14px;
+            line-height: 2;
+            max-width: 430px;
+        }
+
+        .auth-decoration {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 65px;
+            color: #aeb3c9;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+        }
+
+        .auth-decoration span:nth-child(odd) {
+            color: #b56aff;
+        }
+
+        /* RIGHT SECTION */
+
+        .auth-right {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 90px 30px 40px;
+        }
+
+        /* LOGIN CARD */
+
+        .login-card {
+            width: 100%;
+            max-width: 440px;
+            padding: 40px;
+            background: #11162a !important;
+            border: 1px solid #292e50;
+            border-radius: 15px;
+            box-shadow: 0 0 45px #7c3aed25;
+        }
+
+        .login-heading {
+            margin-bottom: 35px;
+        }
+
+        .login-heading h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 26px;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .login-heading p {
+            color: #9298b0;
+            font-size: 13px;
+        }
+
+        /* FORM INPUTS */
+
+        .form-group {
+            margin-bottom: 23px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #d0d3e2;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            background: #090e20 !important;
+            border: 1px solid #303653 !important;
+            border-radius: 7px;
+            outline: none;
+            color: white !important;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+        }
+
+        .form-group input:focus {
+            border-color: #a855f7 !important;
+            box-shadow: 0 0 12px #a855f733;
+        }
+
+        .form-group input::placeholder {
+            color: #626a87;
+        }
+
+        /* PASSWORD BOX */
+
+        .password-box {
+            display: flex;
+            align-items: center;
+            background: #090e20;
+            border: 1px solid #303653;
+            border-radius: 7px;
+            padding-right: 12px;
+        }
+
+        .password-box:focus-within {
+            border-color: #a855f7;
+        }
+
+        .password-box input {
+            border: none !important;
+            background: transparent !important;
+            box-shadow: none !important;
+        }
+
+        .password-box button {
+            border: none;
+            background: transparent;
+            color: #b56aff;
+            cursor: pointer;
+            font-size: 12px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* REMEMBER AND FORGOT PASSWORD */
+
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0 28px;
+            font-size: 11px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #aeb3c9;
+        }
+
+        .remember input {
+            accent-color: #a855f7;
+        }
+
+        .forgot-link {
+            color: #b56aff;
+        }
+
+        .forgot-link:hover {
+            color: #d8b4fe;
+        }
+
+        /* LOGIN BUTTON */
+
+        .auth-submit {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 7px;
+            background: linear-gradient(90deg, #7c3aed, #a855f7);
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .auth-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px #a855f766;
+        }
+
+        #loginMessage {
+            text-align: center;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+        /* REGISTER LINK */
+
+        .auth-switch {
+            text-align: center;
+            color: #9298b0;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+        .auth-switch a {
+            color: #b56aff;
+            margin-left: 4px;
+            transition: 0.3s;
+        }
+
+        .auth-switch a:hover {
+            color: #d8b4fe;
+        }
+
+        .auth-divider {
+            border-top: 1px solid #303653;
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            color: #646b88;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            letter-spacing: 3px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 850px) {
+            .auth-container {
+                grid-template-columns: 1fr;
+            }
+
+            .auth-left {
+                min-height: 300px;
+                padding: 100px 40px 40px;
+            }
+
+            .auth-decoration {
+                margin-top: 30px;
+            }
+
+            .auth-right {
+                padding: 50px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .auth-left {
+                padding: 100px 25px 35px;
+            }
+
+            .login-card {
+                padding: 25px 20px;
+            }
+
+            .back-home {
+                left: 20px;
+            }
+
+            .login-options {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
 </head>
+
 <body class="auth-body">
 
     <a href="index.html" class="back-home">← Back to Home</a>

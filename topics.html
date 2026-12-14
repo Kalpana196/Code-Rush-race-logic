@@ -16,180 +16,152 @@
         }
 
         .topics-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 50px;
-        }
-
-        .topics-header a {
-            color: white;
-            text-decoration: none;
-        }
-
-        .topics-heading {
             text-align: center;
-            margin-bottom: 45px;
+            margin-bottom: 40px;
         }
 
-        .topics-heading p {
-            color: #00e5ff;
-            letter-spacing: 2px;
-        }
-
-        .topics-heading h1 {
+        .topics-header h1 {
             font-size: 38px;
-            margin: 12px 0;
+            color: #00eaff;
+            margin-bottom: 10px;
         }
 
-        .topics-heading span {
-            color: #00e5ff;
+        .topics-header p {
+            color: #aaa;
         }
 
         .topics-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 25px;
         }
 
         .topic-card {
-            background: #121a30;
-            border: 1px solid #263653;
-            border-radius: 16px;
-            padding: 30px 22px;
-            text-decoration: none;
-            color: white;
+            background: #111a30;
+            border: 1px solid #263b60;
+            border-radius: 15px;
+            padding: 28px 20px;
+            text-align: center;
             transition: 0.3s;
         }
 
         .topic-card:hover {
-            transform: translateY(-8px);
-            border-color: #00e5ff;
-            box-shadow: 0 0 20px #00e5ff33;
-        }
-
-        .topic-card .topic-icon {
-            font-size: 42px;
-            margin-bottom: 18px;
+            transform: translateY(-7px);
+            border-color: #00eaff;
+            box-shadow: 0 0 18px #00eaff35;
         }
 
         .topic-card h2 {
+            color: #00eaff;
             margin-bottom: 12px;
         }
 
         .topic-card p {
-            color: #aab5ca;
-            line-height: 1.6;
-            min-height: 50px;
+            color: #bbb;
+            margin-bottom: 20px;
         }
 
-        .topic-card span {
+        .topic-card a {
             display: inline-block;
-            margin-top: 20px;
-            color: #00e5ff;
+            padding: 11px 25px;
+            background: #00c8e8;
+            color: #07101c;
+            text-decoration: none;
+            border-radius: 7px;
             font-weight: bold;
         }
 
-        .topics-footer {
+        .topic-card a:hover {
+            background: #00eaff;
+        }
+
+        .loading-message {
             text-align: center;
-            margin-top: 55px;
-            color: #8290a8;
+            color: #00eaff;
+            grid-column: 1 / -1;
         }
 
-        @media (max-width: 600px) {
-            .topics-header {
-                gap: 15px;
-                flex-wrap: wrap;
-            }
-
-            .topics-heading h1 {
-                font-size: 28px;
-            }
+        .back-button {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #00eaff;
+            text-decoration: none;
         }
-
-
-        .topics-header .auth-logo {
-    position: static !important;
-    flex-shrink: 0;
-}
-
-.topics-header > a {
-    position: static !important;
-    margin-left: auto;
-}
-
-.topic-card {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-
-.topic-card span {
-    position: static !important;
-    margin-top: 20px;
-}
     </style>
 </head>
 
 <body>
 
-    <main class="topics-page">
+<div class="topics-page">
 
-        <header class="topics-header">
-            <div class="auth-logo">CODE<span>RUSH</span></div>
-            <a href="dashboard.php">← Back to Dashboard</a>
-        </header>
+    <a href="dashboard.php" class="back-button">← Back to Dashboard</a>
 
-        <section class="topics-heading">
-            <p>SELECT YOUR CHALLENGE</p>
-            <h1>Choose Your <span>Topic</span></h1>
-            <p>Improve your Data Structures knowledge one level at a time.</p>
-        </section>
+    <div class="topics-header">
+        <h1>Choose Your Topic</h1>
+        <p>Select a Data Structure and start your coding race!</p>
+    </div>
 
-        <section class="topics-grid">
+    <div class="topics-grid" id="topicsGrid">
+        <p class="loading-message">Loading topics...</p>
+    </div>
 
-            <a href="levels.html?topic=Array" class="topic-card">
-                <div class="topic-icon">📊</div>
-                <h2>Array</h2>
-                <p>Practice array operations, searching, indexing and logic.</p>
-                <span>Explore Topic →</span>
-            </a>
+</div>
 
-            <a href="levels.html?topic=Stack" class="topic-card">
-                <div class="topic-icon">📚</div>
-                <h2>Stack</h2>
-                <p>Test your knowledge of LIFO, push, pop and stack operations.</p>
-                <span>Explore Topic →</span>
-            </a>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
 
-            <a href="levels.html?topic=Queue" class="topic-card">
-                <div class="topic-icon">🚶</div>
-                <h2>Queue</h2>
-                <p>Challenge yourself with FIFO and queue operations.</p>
-                <span>Explore Topic →</span>
-            </a>
+    const topicsGrid = document.getElementById("topicsGrid");
 
-            <a href="levels.html?topic=Linked%20List" class="topic-card">
-                <div class="topic-icon">🔗</div>
-                <h2>Linked List</h2>
-                <p>Learn nodes, pointers, insertion and deletion concepts.</p>
-                <span>Explore Topic →</span>
-            </a>
+    fetch("php/topic_tree.php")
+        .then(function(response) {
+            if (!response.ok) {
+                throw new Error("Unable to load topics.");
+            }
+            return response.json();
+        })
+        .then(function(data) {
 
-            <a href="levels.html?topic=Tree" class="topic-card">
-                <div class="topic-icon">🌳</div>
-                <h2>Tree</h2>
-                <p>Explore binary trees, traversal and tree-based questions.</p>
-                <span>Explore Topic →</span>
-            </a>
+            if (!data.success || !Array.isArray(data.topics)) {
+                throw new Error("Invalid topic data.");
+            }
 
-        </section>
+            topicsGrid.innerHTML = "";
 
-        <footer class="topics-footer">
-            © 2026 Code Rush: Race Your Logic. All Rights Reserved.
-        </footer>
+            data.topics.forEach(function(topic) {
 
-    </main>
+                const card = document.createElement("div");
+                card.className = "topic-card";
+
+                const heading = document.createElement("h2");
+                heading.textContent = topic.name;
+
+                const description = document.createElement("p");
+                description.textContent =
+                    topic.levels.length + " Levels Available";
+
+                const link = document.createElement("a");
+                link.textContent = "Choose Level";
+                link.href =
+                    "levels.html?topic=" +
+                    encodeURIComponent(topic.name);
+
+                card.appendChild(heading);
+                card.appendChild(description);
+                card.appendChild(link);
+
+                topicsGrid.appendChild(card);
+            });
+
+        })
+        .catch(function(error) {
+            topicsGrid.innerHTML =
+                '<p class="loading-message">Unable to load topics. Check your PHP and database files.</p>';
+
+            console.error(error);
+        });
+
+});
+</script>
 
 </body>
 </html>

@@ -26,7 +26,6 @@
             width: 100%;
         }
 
-        /* FIXED LOGO POSITION */
         .levels-header .auth-logo {
             position: static !important;
             display: inline-block;
@@ -134,6 +133,12 @@
             color: #8290a8;
         }
 
+        .levels-error {
+            color: #f87171;
+            text-align: center;
+            grid-column: 1 / -1;
+        }
+
         @media (max-width: 600px) {
             .levels-heading h1 {
                 font-size: 28px;
@@ -148,98 +153,119 @@
 
 <body>
 
-    <main class="levels-page">
+<main class="levels-page">
 
-        <header class="levels-header">
-            <div class="auth-logo">CODE<span>RUSH</span></div>
-            <a href="topics.html">← Back to Topics</a>
-        </header>
+    <header class="levels-header">
+        <div class="auth-logo">CODE<span>RUSH</span></div>
+        <a href="topics.html">← Back to Topics</a>
+    </header>
 
-        <section class="levels-heading">
-            <p>YOUR CHALLENGE STARTS HERE</p>
-            <h1><span id="topicName">Array</span> Levels</h1>
-            <p class="subtitle">Choose any level and test your logic skills.</p>
-        </section>
+    <section class="levels-heading">
+        <p>YOUR CHALLENGE STARTS HERE</p>
+        <h1><span id="topicName">Array</span> Levels</h1>
+        <p class="subtitle">Choose any level and test your logic skills.</p>
+    </section>
 
-        <section class="levels-grid">
+    <section class="levels-grid" id="levelsGrid"></section>
 
-            <a href="#" class="level-card" data-level="1">
-                <div class="level-number">01</div>
-                <h2>Level 1</h2>
-                <p>Test your basic concepts with multiple-choice questions.</p>
-                <span class="level-type">MCQ</span>
-                <div class="play-level">Play Level →</div>
-            </a>
+    <footer class="levels-footer">
+        © 2026 Code Rush: Race Your Logic. All Rights Reserved.
+    </footer>
 
-            <a href="#" class="level-card" data-level="2">
-                <div class="level-number">02</div>
-                <h2>Level 2</h2>
-                <p>Predict the output of different code snippets.</p>
-                <span class="level-type">PREDICT THE OUTPUT</span>
-                <div class="play-level">Play Level →</div>
-            </a>
+</main>
 
-            <a href="#" class="level-card" data-level="3">
-                <div class="level-number">03</div>
-                <h2>Level 3</h2>
-                <p>Find errors in code and test your debugging skills.</p>
-                <span class="level-type">FIND THE BUG</span>
-                <div class="play-level">Play Level →</div>
-            </a>
+<script>
+document.addEventListener("DOMContentLoaded", async function() {
 
-            <a href="#" class="level-card" data-level="4">
-                <div class="level-number">04</div>
-                <h2>Level 4</h2>
-                <p>Solve a combination of different question types.</p>
-                <span class="level-type">MIXED QUESTIONS</span>
-                <div class="play-level">Play Level →</div>
-            </a>
+    const allowedTopics = [
+        "Array",
+        "Stack",
+        "Queue",
+        "Linked List",
+        "Tree"
+    ];
 
-            <a href="#" class="level-card" data-level="5">
-                <div class="level-number">05</div>
-                <h2>Level 5</h2>
-                <p>Take on the final mixed-question challenge.</p>
-                <span class="level-type">MIXED QUESTIONS</span>
-                <div class="play-level">Play Level →</div>
-            </a>
+    const params = new URLSearchParams(window.location.search);
+    const selectedTopic = params.get("topic");
 
-        </section>
+    const topicName = allowedTopics.includes(selectedTopic)
+        ? selectedTopic
+        : "Array";
 
-        <footer class="levels-footer">
-            © 2026 Code Rush: Race Your Logic. All Rights Reserved.
-        </footer>
+    const topicHeading = document.getElementById("topicName");
+    const levelsGrid = document.getElementById("levelsGrid");
 
-    </main>
+    topicHeading.textContent = topicName;
 
-    <script>
-        const params = new URLSearchParams(window.location.search);
+    try {
 
-        const selectedTopic = params.get("topic");
+        const response = await fetch(
+            "php/level_tree.php?topic=" + encodeURIComponent(topicName)
+        );
 
-        const allowedTopics = [
-            "Array",
-            "Stack",
-            "Queue",
-            "Linked List",
-            "Tree"
-        ];
+        if (!response.ok) {
+            throw new Error("Unable to load levels.");
+        }
 
-        const topicName = allowedTopics.includes(selectedTopic)
-            ? selectedTopic
-            : "Array";
+        const data = await response.json();
 
-        document.getElementById("topicName").textContent = topicName;
+        if (!data.success || !Array.isArray(data.levels)) {
+            throw new Error(data.message || "Invalid level data.");
+        }
 
-        document.querySelectorAll(".level-card").forEach(function(card) {
+        levelsGrid.innerHTML = "";
 
-            const level = card.dataset.level;
+        data.levels.forEach(function(level) {
+
+            const card = document.createElement("a");
+
+            card.className = "level-card";
 
             card.href = "quiz.php?topic=" +
                 encodeURIComponent(topicName) +
-                "&level=" + level;
+                "&level=" + level.number;
 
+            const number = document.createElement("div");
+            number.className = "level-number";
+            number.textContent = String(level.number).padStart(2, "0");
+
+            const heading = document.createElement("h2");
+            heading.textContent = level.name;
+
+            const description = document.createElement("p");
+            description.textContent = level.description;
+
+            const type = document.createElement("span");
+            type.className = "level-type";
+            type.textContent = level.type;
+
+            const play = document.createElement("div");
+            play.className = "play-level";
+            play.textContent = "Play Level →";
+
+            card.appendChild(number);
+            card.appendChild(heading);
+            card.appendChild(description);
+            card.appendChild(type);
+            card.appendChild(play);
+
+            levelsGrid.appendChild(card);
         });
-    </script>
+
+        if (data.levels.length === 0) {
+            levelsGrid.textContent = "No levels available.";
+        }
+
+    } catch (error) {
+
+        console.error(error);
+
+        levelsGrid.innerHTML =
+            '<p class="levels-error">Unable to load levels. Please check your PHP files and XAMPP server.</p>';
+    }
+
+});
+</script>
 
 </body>
 </html>

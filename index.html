@@ -5,7 +5,509 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Code Rush: Race Your Logic</title>
-    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #080b18;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        header {
+            width: 100%;
+            background: #0b0e1d;
+            border-bottom: 1px solid #222641;
+        }
+
+        .navbar {
+            max-width: 1250px;
+            min-height: 85px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+        }
+
+        .logo, .footer-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .logo span, .footer-logo span {
+            color: #a855f7;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #b5b9cc;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #b56aff;
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .login-btn, .signup-btn {
+            padding: 10px 20px;
+            border-radius: 7px;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .login-btn {
+            border: 1px solid #a855f7;
+        }
+
+        .login-btn:hover {
+            background: #7c3aed;
+        }
+
+        .signup-btn, .start-btn {
+            background: linear-gradient(90deg, #7c3aed, #a855f7);
+            color: white;
+        }
+
+        .signup-btn:hover, .start-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 25px #a855f766;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            max-width: 1250px;
+            min-height: 590px;
+            margin: auto;
+            padding: 75px 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .hero-content {
+            max-width: 620px;
+        }
+
+        .tagline,
+        .section-heading > p,
+        .leaderboard-banner > div > p {
+            color: #b56aff;
+            font-size: 13px;
+            letter-spacing: 4px;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(38px, 5vw, 64px);
+            line-height: 1.25;
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            color: #a855f7;
+            display: block;
+            text-shadow: 0 0 25px #a855f766;
+        }
+
+        .hero-description {
+            color: #a6abc1;
+            line-height: 1.9;
+            font-size: 15px;
+            margin: 22px 0 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .start-btn, .explore-btn {
+            padding: 14px 25px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .start-btn span {
+            margin-left: 12px;
+        }
+
+        .explore-btn {
+            border: 1px solid #454967;
+        }
+
+        .explore-btn:hover {
+            border-color: #a855f7;
+            color: #c58cff;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 65px;
+            margin-top: 55px;
+        }
+
+        .hero-stats h2 {
+            color: #b56aff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 27px;
+        }
+
+        .hero-stats p {
+            color: #858ba5;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        /* CODE CARD */
+
+        .hero-visual {
+            width: 450px;
+            min-height: 360px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .glow-circle {
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            background: #7c3aed;
+            filter: blur(120px);
+            opacity: 0.28;
+        }
+
+        .code-card {
+            position: relative;
+            width: 100%;
+            background: #11162a;
+            border: 1px solid #42406d;
+            border-radius: 15px;
+            box-shadow: 0 0 45px #7c3aed30;
+            overflow: hidden;
+            transform: rotate(-3deg);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            padding: 17px;
+            background: #191d34;
+            border-bottom: 1px solid #30334d;
+            gap: 20px;
+        }
+
+        .dots {
+            display: flex;
+            gap: 7px;
+        }
+
+        .dots span {
+            height: 9px;
+            width: 9px;
+            border-radius: 50%;
+            background: #a855f7;
+        }
+
+        .dots span:nth-child(2) {
+            background: #38bdf8;
+        }
+
+        .dots span:nth-child(3) {
+            background: #34d399;
+        }
+
+        .card-top p {
+            color: #b5b9cc;
+            font-size: 12px;
+        }
+
+        .code-content {
+            padding: 25px;
+            font-family: monospace;
+            font-size: 14px;
+            line-height: 2.3;
+        }
+
+        .code-content p {
+            color: #d8c5ff;
+        }
+
+        .code-content p span {
+            color: #656d8a;
+            margin-right: 20px;
+        }
+
+        .code-footer {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 20px;
+            background: #191d34;
+            color: #a855f7;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* ABOUT AND TOPICS */
+
+        .about, .topics {
+            padding: 90px 35px;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-heading h2,
+        .leaderboard-banner h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(24px, 4vw, 36px);
+            margin-bottom: 15px;
+        }
+
+        .section-heading span,
+        .leaderboard-banner span {
+            color: #9298b0;
+            font-size: 14px;
+        }
+
+        .feature-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card, .topic-card {
+            background: #11162a;
+            border: 1px solid #252b49;
+            padding: 30px;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover, .topic-card:hover {
+            transform: translateY(-8px);
+            border-color: #a855f7;
+            box-shadow: 0 10px 35px #7c3aed20;
+        }
+
+        .feature-icon {
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3, .topic-card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p, .topic-card p {
+            color: #9298b0;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* TOPIC CARDS */
+
+        .topic-container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+
+        .topic-card {
+            position: relative;
+            padding: 25px 18px;
+        }
+
+        .topic-card > span {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: #666d89;
+            font-size: 12px;
+        }
+
+        .topic-icon {
+            color: #b56aff;
+            font-size: 40px;
+            margin: 15px 0 20px;
+        }
+
+        /* LEADERBOARD BANNER */
+
+        .leaderboard-banner {
+            max-width: 1180px;
+            margin: 30px auto 90px;
+            padding: 55px;
+            background: linear-gradient(110deg, #21143f, #121c38);
+            border: 1px solid #583d87;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .leaderboard-banner h2 {
+            font-size: 25px;
+        }
+
+        .leaderboard-banner a {
+            background: #a855f7;
+            padding: 14px 22px;
+            border-radius: 7px;
+            font-size: 13px;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .leaderboard-banner a:hover {
+            background: #7c3aed;
+            transform: translateY(-3px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #0b0e1d;
+            border-top: 1px solid #252b49;
+            padding: 45px 20px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            margin-bottom: 12px;
+        }
+
+        footer p {
+            color: #9298b0;
+            font-size: 13px;
+        }
+
+        .copyright {
+            margin-top: 25px;
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-buttons, .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                max-width: 450px;
+                width: 100%;
+            }
+
+            .topic-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                min-height: auto;
+                padding: 20px;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                gap: 17px;
+                flex-wrap: wrap;
+            }
+
+            .nav-buttons {
+                gap: 8px;
+            }
+
+            .login-btn, .signup-btn {
+                padding: 8px 12px;
+            }
+
+            .hero {
+                padding: 60px 20px;
+            }
+
+            .hero-stats {
+                gap: 35px;
+            }
+
+            .feature-container {
+                grid-template-columns: 1fr;
+            }
+
+            .topic-container {
+                grid-template-columns: 1fr;
+            }
+
+            .leaderboard-banner {
+                margin: 20px;
+                padding: 30px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .code-content {
+                font-size: 11px;
+                padding: 15px;
+            }
+        }
+    </style>
 </head>
 <body>
 
@@ -185,7 +687,7 @@
                 <span>Play quizzes, earn points and make your place on the leaderboard.</span>
             </div>
 
-            <a href="leaderboard.html">View Leaderboard →</a>
+<a href="leaderboard.php" class="btn">View Leaderboard</a>
         </section>
     </main>
 

@@ -1,217 +1,518 @@
 
 <?php
-
 session_start();
-include "php/db.php";
 
-// Check login session
+require_once __DIR__ . "/php/db.php";
+require_once __DIR__ . "/php/data_structures.php";
+
 if (!isset($_SESSION["player_id"])) {
     header("Location: login.html");
     exit();
 }
 
-$playerId = $_SESSION["player_id"];
+$playerId = (int)$_SESSION["player_id"];
 
-// Get player details
-$query = "SELECT username, total_stars, total_power FROM players WHERE id = ?";
-$stmt = mysqli_prepare($conn, $query);
+// PLAYER DETAILS
+$stmt = mysqli_prepare(
+    $conn,
+    "SELECT username, total_stars, total_power
+     FROM players
+     WHERE id = ?"
+);
 
 if (!$stmt) {
-    die("Database error: " . mysqli_error($conn));
+    exit("Unable to load player details.");
 }
 
 mysqli_stmt_bind_param($stmt, "i", $playerId);
 mysqli_stmt_execute($stmt);
 
-$result = mysqli_stmt_get_result($stmt);
-$player = mysqli_fetch_assoc($result);
+$playerResult = mysqli_stmt_get_result($stmt);
+$player = mysqli_fetch_assoc($playerResult);
 
 mysqli_stmt_close($stmt);
 
 if (!$player) {
-    session_unset();
     session_destroy();
     header("Location: login.html");
     exit();
 }
 
-// Get completed levels
-$progressQuery = "SELECT COUNT(*) AS completed FROM player_progress WHERE player_id = ? AND completed = 1";
+// LINKED LIST - PLAYER PROGRESS
+$progressList = new ProgressLinkedList();
 
-$stmt = mysqli_prepare($conn, $progressQuery);
+$stmt = mysqli_prepare(
+    $conn,
+    "SELECT topic, level, stars_earned, power_earned, completed
+     FROM player_progress
+     WHERE player_id = ?
+     ORDER BY topic, level"
+);
+
+if (!$stmt) {
+    exit("Unable to load progress.");
+}
+
 mysqli_stmt_bind_param($stmt, "i", $playerId);
 mysqli_stmt_execute($stmt);
 
 $progressResult = mysqli_stmt_get_result($stmt);
-$progress = mysqli_fetch_assoc($progressResult);
 
-$completedLevels = $progress["completed"] ?? 0;
+while ($row = mysqli_fetch_assoc($progressResult)) {
+    $progressList->insert($row);
+}
 
 mysqli_stmt_close($stmt);
-mysqli_close($conn);
 
-$username = htmlspecialchars($player["username"], ENT_QUOTES, "UTF-8");
-$totalStars = (int)$player["total_stars"];
-$totalPower = (int)$player["total_power"];
+$completedLevels = $progressList->display();
+
+// TREE - TOPIC AND LEVEL HIERARCHY
+$topicTree = new TopicTree();
+$root = $topicTree->getTree();
+
+$totalTopics = count($root->children);
+$totalLevels = 0;
+
+foreach ($root->children as $topicNode) {
+    $totalLevels += count($topicNode->children);
+}
+
+// COMPLETION CALCULATION
+$completedCount = 0;
+
+foreach ($completedLevels as $progress) {
+    if ((int)$progress["completed"] === 1) {
+        $completedCount++;
+    }
+}
+
+$percentage = $totalLevels > 0
+    ? round(($completedCount / $totalLevels) * 100)
+    : 0;
+
+// RECENT QUIZ ATTEMPTS
+$recentAttempts = [];
+
+$stmt = mysqli_prepare(
+    $conn,
+    "SELECT topic, level, score, stars_earned, power_earned, attempted_at
+     FROM quiz_attempts
+     WHERE player_id = ?
+     ORDER BY attempted_at DESC
+     LIMIT 5"
+);
+
+if (!$stmt) {
+    exit("Unable to load recent attempts.");
+}
+
+mysqli_stmt_bind_param($stmt, "i", $playerId);
+mysqli_stmt_execute($stmt);
+
+$attemptResult = mysqli_stmt_get_result($stmt);
+
+while ($row = mysqli_fetch_assoc($attemptResult)) {
+    $recentAttempts[] = $row;
+}
+
+mysqli_stmt_close($stmt);
+
+// TOPIC COLORS
+$topicColors = [
+    "Array" => "#00eaff",
+    "Stack" => "#ffbd59",
+    "Queue" => "#54e69b",
+    "Linked List" => "#bd8cff",
+    "Tree" => "#ff7777"
+];
 
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Dashboard - Code Rush</title>
+
     <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        body {
+            background: #080b18;
+            color: white;
+        }
+
+        .dashboard {
+            padding: 35px 7%;
+            min-height: 100vh;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .dashboard-header h1 {
+            color: #00eaff;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-btn {
+            padding: 10px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+        }
+
+        .logout-btn {
+            background: #ff5555;
+        }
+
+        .leaderboard-btn {
+            background: #00bcd4;
+            color: #07101c;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: #111a30;
+            padding: 25px;
+            border: 1px solid #263b60;
+            border-radius: 12px;
+        }
+
+        .stat-card h2 {
+            color: #00eaff;
+            margin-bottom: 12px;
+            font-size: 19px;
+        }
+
+        .stat-card p {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .progress-section,
+        .recent-section {
+            margin-top: 35px;
+        }
+
+        .progress-section h2,
+        .recent-section h2 {
+            color: #00eaff;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            background: #1b2942;
+            height: 13px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #00eaff;
+            width: <?php echo $percentage; ?>%;
+            transition: width 0.5s ease;
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .topic-card {
+            background: #111a30;
+            padding: 22px;
+            border: 1px solid #263b60;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-5px);
+            border-color: #00eaff;
+        }
+
+        .topic-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .topic-card a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 18px;
+            background: #00d5ef;
+            color: #07101c;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .topic-card a:hover {
+            background: #00eaff;
+        }
+
+        .recent-card {
+            background: #111a30;
+            border: 1px solid #263b60;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 12px;
+        }
+
+        .recent-card p {
+            margin: 6px 0;
+        }
+
+        .empty-message {
+            color: #aaa;
+            padding: 15px 0;
+        }
+
+        @media(max-width: 600px) {
+            .dashboard {
+                padding: 25px 5%;
+            }
+
+            .dashboard-header {
+                align-items: flex-start;
+            }
+        }
+    </style>
 </head>
-<body class="dashboard-body">
 
-    <header class="dashboard-navbar">
+<body>
 
-        <div class="auth-logo">CODE<span>RUSH</span></div>
+<div class="dashboard">
 
-        <nav>
-            <a href="dashboard.php" class="active">Dashboard</a>
-            <a href="leaderboard.html">Leaderboard</a>
-            <a href="profile.html">My Profile</a>
-        </nav>
+    <div class="dashboard-header">
 
-        <a href="php/logout.php" class="dashboard-logout">Logout ↗</a>
+        <div>
+            <h1>
+                Welcome,
+                <?php echo htmlspecialchars($player["username"]); ?>!
+            </h1>
 
-    </header>
+            <p>Ready for your next coding race?</p>
+        </div>
 
-    <main class="dashboard-container">
+        <div class="header-buttons">
 
-        <section class="dashboard-welcome">
+            <a href="leaderboard.php"
+               class="header-btn leaderboard-btn">
+                🏆 Leaderboard
+            </a>
 
-            <div>
-                <p class="dashboard-tag">PLAYER DASHBOARD</p>
+            <a href="php/logout.php"
+               class="header-btn logout-btn">
+                Logout
+            </a>
 
-                <h1>WELCOME BACK, <span><?php echo $username; ?>!</span></h1>
+        </div>
 
-                <p>Ready to test your logic and beat your own records?</p>
-            </div>
+    </div>
 
-            <div class="welcome-icon">🎮</div>
+    <!-- PLAYER STATISTICS -->
 
-        </section>
+    <div class="stats-grid">
 
-        <section class="dashboard-stats">
+        <div class="stat-card">
+            <h2>⭐ Total Stars</h2>
+            <p><?php echo (int)$player["total_stars"]; ?></p>
+        </div>
 
-            <div class="stat-card">
-                <div class="stat-icon">⭐</div>
-                <div>
-                    <p>Total Stars</p>
-                    <h2 id="totalStars"><?php echo $totalStars; ?></h2>
-                </div>
-            </div>
+        <div class="stat-card">
+            <h2>⚡ Total Power</h2>
+            <p><?php echo (int)$player["total_power"]; ?></p>
+        </div>
 
-            <div class="stat-card">
-                <div class="stat-icon">⚡</div>
-                <div>
-                    <p>Total Power</p>
-                    <h2 id="totalPower"><?php echo $totalPower; ?></h2>
-                </div>
-            </div>
+        <div class="stat-card">
+            <h2>🏆 Completed Levels</h2>
+            <p>
+                <?php echo $completedCount; ?>/<?php echo $totalLevels; ?>
+            </p>
+        </div>
 
-            <div class="stat-card">
-                <div class="stat-icon">🏆</div>
-                <div>
-                    <p>Completed Levels</p>
-                    <h2 id="completedLevels"><?php echo (int)$completedLevels; ?></h2>
-                </div>
-            </div>
+        <div class="stat-card">
+            <h2>📚 Topics</h2>
+            <p><?php echo $totalTopics; ?></p>
+        </div>
 
-            <div class="stat-card">
-                <div class="stat-icon">🎯</div>
-                <div>
-                    <p>Topics</p>
-                    <h2>5</h2>
-                </div>
-            </div>
+    </div>
 
-        </section>
+    <!-- OVERALL PROGRESS -->
 
-        <section class="dashboard-section">
+    <section class="progress-section">
 
-            <div class="section-heading">
-                <div>
-                    <p class="dashboard-tag">START PLAYING</p>
-                    <h2>Choose Your Topic</h2>
-                </div>
+        <h2>Overall Progress</h2>
 
-                <p>5 Topics Available</p>
-            </div>
+        <p><?php echo $percentage; ?>% Completed</p>
 
-            <div class="dashboard-topics">
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
 
-                <a href="topics.html" class="dashboard-topic">
-                    <div class="topic-icon">📊</div>
-                    <h3>Array</h3>
-                    <p>Learn array operations and logic.</p>
-                    <span>Explore Topic →</span>
-                </a>
+    </section>
 
-                <a href="topics.html" class="dashboard-topic">
-                    <div class="topic-icon">📚</div>
-                    <h3>Stack</h3>
-                    <p>Test your LIFO data structure knowledge.</p>
-                    <span>Explore Topic →</span>
-                </a>
+    <!-- TOPIC SELECTION -->
 
-                <a href="topics.html" class="dashboard-topic">
-                    <div class="topic-icon">🚶</div>
-                    <h3>Queue</h3>
-                    <p>Challenge your FIFO concepts.</p>
-                    <span>Explore Topic →</span>
-                </a>
+    <section class="progress-section">
 
-                <a href="topics.html" class="dashboard-topic">
-                    <div class="topic-icon">🔗</div>
-                    <h3>Linked List</h3>
-                    <p>Practice nodes and connections.</p>
-                    <span>Explore Topic →</span>
-                </a>
+        <h2>Choose Your Topic</h2>
 
-                <a href="topics.html" class="dashboard-topic">
-                    <div class="topic-icon">🌳</div>
-                    <h3>Tree</h3>
-                    <p>Explore tree structures and traversal.</p>
-                    <span>Explore Topic →</span>
-                </a>
+        <div class="topics-grid">
 
-            </div>
+            <?php foreach ($root->children as $topicNode): ?>
 
-        </section>
+                <div class="topic-card">
 
-        <section class="dashboard-bottom">
+                    <h3 style="color: <?php echo $topicColors[$topicNode->name] ?? '#00eaff'; ?>">
 
-            <div class="dashboard-banner">
-                <div>
-                    <p class="dashboard-tag">YOUR NEXT CHALLENGE</p>
-                    <h2>Ready to Race Your Logic?</h2>
-                    <p>Select a topic and start solving questions.</p>
-                    <a href="topics.html" class="dashboard-play-btn">
-                        PLAY NOW →
+                        <?php echo htmlspecialchars($topicNode->name); ?>
+
+                    </h3>
+
+                    <p>
+                        <?php echo count($topicNode->children); ?>
+                        Levels Available
+                    </p>
+
+                    <a href="levels.html?topic=<?php echo urlencode($topicNode->name); ?>">
+                        Start Race
                     </a>
+
                 </div>
-                <div class="banner-icon">💻</div>
-            </div>
 
-            <div class="leaderboard-shortcut">
-                <div class="shortcut-icon">🏆</div>
-                <h3>Leaderboard</h3>
-                <p>Check player rankings and challenge their records.</p>
-                <a href="leaderboard.html">View Leaderboard →</a>
-            </div>
+            <?php endforeach; ?>
 
-        </section>
+        </div>
 
-    </main>
+    </section>
 
-    <footer class="dashboard-footer">
-        © 2026 Code Rush: Race Your Logic. All Rights Reserved.
-    </footer>
+    <!-- LINKED LIST PROGRESS -->
+
+    <section class="recent-section">
+
+        <h2>Completed Level Progress</h2>
+
+        <?php if (empty($completedLevels)): ?>
+
+            <p class="empty-message">
+                No levels completed yet. Start your first race!
+            </p>
+
+        <?php else: ?>
+
+            <?php foreach ($completedLevels as $progress): ?>
+
+                <div class="recent-card">
+
+                    <p>
+                        <strong>
+                            <?php echo htmlspecialchars($progress["topic"]); ?>
+                        </strong>
+
+                        - Level <?php echo (int)$progress["level"]; ?>
+                    </p>
+
+                    <p>
+                        ⭐ <?php echo (int)$progress["stars_earned"]; ?>
+
+                        | ⚡ <?php echo (int)$progress["power_earned"]; ?>
+                    </p>
+
+                    <p>
+                        Status:
+
+                        <?php
+                        echo ((int)$progress["completed"] === 1)
+                            ? "Completed"
+                            : "In Progress";
+                        ?>
+                    </p>
+
+                </div>
+
+            <?php endforeach; ?>
+
+        <?php endif; ?>
+
+    </section>
+
+    <!-- RECENT QUIZ ATTEMPTS -->
+
+    <section class="recent-section">
+
+        <h2>Recent Quiz Attempts</h2>
+
+        <?php if (empty($recentAttempts)): ?>
+
+            <p class="empty-message">
+                No quiz attempts available yet.
+            </p>
+
+        <?php else: ?>
+
+            <?php foreach ($recentAttempts as $attempt): ?>
+
+                <div class="recent-card">
+
+                    <p>
+                        <strong>
+                            <?php echo htmlspecialchars($attempt["topic"]); ?>
+                        </strong>
+
+                        - Level <?php echo (int)$attempt["level"]; ?>
+                    </p>
+
+                    <p>
+                        Score: <?php echo (int)$attempt["score"]; ?>/10
+                    </p>
+
+                    <p>
+                        ⭐ <?php echo (int)$attempt["stars_earned"]; ?>
+
+                        | ⚡ <?php echo (int)$attempt["power_earned"]; ?>
+                    </p>
+
+                    <p>
+                        Date:
+                        <?php echo htmlspecialchars($attempt["attempted_at"]); ?>
+                    </p>
+
+                </div>
+
+            <?php endforeach; ?>
+
+        <?php endif; ?>
+
+    </section>
+
+</div>
 
 </body>
 </html>
